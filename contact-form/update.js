@@ -1,6 +1,6 @@
 // Second round of edits on the live 2B page: Netlify form, three product families, a sharper building photo.
 // `was` holds the form parts that are live now, `now` holds the new ones. Every anchor must exist exactly once.
-function updatePage(page, was, now, photo, certs, gifts, side) {
+function updatePage(page, was, now, photo, certs, gifts) {
   let s = page.replace(/\r\n/g, '\n');
   const once = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(n + ' x ' + a.slice(0, 90)); s = s.replace(a, () => b); };
   const between = (from, to, make) => { const i = s.indexOf(from), j = s.indexOf(to, i + from.length); if (i < 0 || j < 0) throw new Error('missing ' + from.slice(0, 60)); s = s.slice(0, i) + make(s.slice(i, j)) + s.slice(j); };
@@ -124,8 +124,7 @@ ${gifts.map(g => `      <button type="button" class="gift"><img src="${g.src}" a
 
 <section id="branches">`);
 
-  // about section: the side view the client sent, and the full list of ISO standards
-  between('<div class="about-media">', '</section>', h => h.replace(/src="data:image[^"]+"/, () => `src="${side}"`));
+  // the full list of ISO standards wherever only 9001 was named
   once('</svg> ايزو 9001</div>', '</svg> ايزو 9001 و14001 و45001</div>');
   between('id="quality"', 'id="certificates"', h => { const n = h.replace(/شهادة ايزو 9001/, 'شهادات ايزو 9001 و14001 و45001').replace('نظام إدارة جودة معتمد على مستوى كل مراحل التصنيع.', 'أنظمة معتمدة لإدارة الجودة والبيئة والسلامة المهنية.'); if (n === h) throw new Error('iso item'); return n; });
 
