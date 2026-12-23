@@ -3,7 +3,8 @@
       <h2 style="font-size:clamp(24px,3vw,34px);">جاهزون لخدمة مشروعك القادم</h2>
       <p style="color:var(--muted);margin-top:14px;max-width:480px;">اختر نوع الطلب واكتب التفاصيل، ويصل مباشرة إلى القسم المختص.</p>
 
-      <form class="ask" id="askForm" name="contact" action="/" method="post" data-netlify="true" netlify-honeypot="_honey" enctype="multipart/form-data" novalidate>
+      <form class="ask" id="askForm" name="contact" action="/" method="post" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="form-name" value="contact">
         <input type="hidden" name="subject" value="طلب جديد من موقع 2B">
         <textarea name="message" hidden></textarea>
         <fieldset class="topics">
