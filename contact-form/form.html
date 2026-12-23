@@ -1,0 +1,45 @@
+    <div>
+      <div class="eyebrow" style="color:var(--amber)">تواصل معنا</div>
+      <h2 style="font-size:clamp(24px,3vw,34px);">جاهزون لخدمة مشروعك القادم</h2>
+      <p style="color:var(--muted);margin-top:14px;max-width:480px;">اختر نوع الطلب واكتب التفاصيل، ويصل مباشرة إلى القسم المختص.</p>
+
+      <form class="ask" id="askForm" method="post" enctype="multipart/form-data" novalidate>
+        <fieldset class="topics">
+          <legend>نوع الطلب</legend>
+          <label><input type="radio" name="الموضوع" value="طلب عرض سعر" data-topic="quote" checked><span>عروض الأسعار</span></label>
+          <label><input type="radio" name="الموضوع" value="طلب توظيف" data-topic="job"><span>التوظيف</span></label>
+          <label><input type="radio" name="الموضوع" value="طلب شراكة توزيع" data-topic="dealer"><span>شركاء التوزيع</span></label>
+          <label><input type="radio" name="الموضوع" value="شكوى" data-topic="complaint"><span>الشكاوى</span></label>
+        </fieldset>
+
+        <p class="f"><label for="aName">الاسم</label><input id="aName" name="الاسم" autocomplete="name" required data-msg="اكتب الاسم لنتمكن من التواصل معك."></p>
+        <p class="f"><label for="aPhone">رقم الموبايل</label><input id="aPhone" name="رقم الموبايل" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required data-msg="اكتب رقمًا صحيحًا، مثل 01012345678."></p>
+        <p class="f full"><label for="aMail">البريد الإلكتروني</label><input id="aMail" name="email" type="email" autocomplete="email" dir="ltr" required data-msg="اكتب البريد الإلكتروني كاملًا، مثل name@gmail.com."></p>
+
+        <p class="f" data-for="quote complaint"><label for="aProduct">المنتج</label>
+          <select id="aProduct" name="المنتج">
+            <option>مواسير ووصلات البولي (PP-R)</option><option>مواسير ووصلات صرف ألماني 110-114 (UPVC)</option><option>مواسير بجوان (UPVC)</option><option>أكثر من منتج</option>
+          </select></p>
+        <p class="f" data-for="quote dealer"><label for="aCity">المحافظة</label><input id="aCity" name="المحافظة" autocomplete="address-level1" required data-msg="اكتب المحافظة لنحدد أقرب فرع إليك."></p>
+        <p class="f" data-for="complaint"><label for="aBill">رقم الفاتورة <small>إن وُجد</small></label><input id="aBill" name="رقم الفاتورة" dir="ltr"></p>
+        <p class="f" data-for="job"><label for="aJob">الوظيفة</label><input id="aJob" name="الوظيفة" required data-msg="اكتب الوظيفة المطلوبة."></p>
+        <p class="f" data-for="job"><label for="aYears">سنوات الخبرة</label>
+          <select id="aYears" name="سنوات الخبرة"><option>بدون خبرة</option><option>أقل من سنتين</option><option>من 2 إلى 5 سنوات</option><option>أكثر من 5 سنوات</option></select></p>
+        <p class="f" data-for="dealer"><label for="aShop">اسم الشركة أو المتجر</label><input id="aShop" name="اسم الشركة أو المتجر" autocomplete="organization" required data-msg="اكتب اسم الشركة أو المتجر."></p>
+
+        <p class="f full"><label for="aText" id="aTextLabel"></label><textarea id="aText" name="التفاصيل" rows="4" required></textarea></p>
+        <p class="f full" data-for="job complaint"><label for="aFile" id="aFileLabel"></label><input id="aFile" name="attachment" type="file"></p>
+
+        <p class="trap" aria-hidden="true"><label>لا تكتب هنا<input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+        <div class="ask-end">
+          <button class="btn btn-amber" id="askSend"></button>
+          <a class="btn btn-outline" href="tel:01040200024">اتصل الآن</a>
+        </div>
+        <p class="ask-note" id="askNote" role="status"></p>
+      </form>
+      <div class="ask-done" id="askDone" tabindex="-1" hidden>
+        <h3 id="askDoneTitle"></h3>
+        <p id="askDoneText"></p>
+        <button type="button" class="btn btn-outline" id="askAgain">إرسال طلب آخر</button>
+      </div>
+    </div>
