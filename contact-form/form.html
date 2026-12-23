@@ -3,7 +3,9 @@
       <h2 style="font-size:clamp(24px,3vw,34px);">جاهزون لخدمة مشروعك القادم</h2>
       <p style="color:var(--muted);margin-top:14px;max-width:480px;">اختر نوع الطلب واكتب التفاصيل، ويصل مباشرة إلى القسم المختص.</p>
 
-      <form class="ask" id="askForm" action="https://formsubmit.co/2b.plasticindustries1@gmail.com" method="post" enctype="multipart/form-data" novalidate>
+      <form class="ask" id="askForm" name="contact" action="/" method="post" data-netlify="true" netlify-honeypot="_honey" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="subject" value="طلب جديد من موقع 2B">
+        <textarea name="message" hidden></textarea>
         <fieldset class="topics">
           <legend>نوع الطلب</legend>
           <label><input type="radio" name="الموضوع" value="طلب عرض سعر" data-topic="quote" checked><span>عروض الأسعار</span></label>
@@ -18,7 +20,7 @@
 
         <p class="f" data-for="quote complaint"><label for="aProduct">المنتج</label>
           <select id="aProduct" name="المنتج">
-            <option>مواسير ووصلات البولي (PP-R)</option><option>مواسير ووصلات صرف ألماني 110-114 (UPVC)</option><option>مواسير بجوان (UPVC)</option><option>أكثر من منتج</option>
+            <option>منتجات البولي (2B-PPR)</option><option>منتجات الصرف الأبيض (2B-PPH)</option><option>منتجات الصرف الرمادي (2B-PVC)</option><option>أكثر من منتج</option>
           </select></p>
         <p class="f" data-for="quote dealer"><label for="aCity">المحافظة</label><input id="aCity" name="المحافظة" autocomplete="address-level1" required data-msg="اكتب المحافظة لنحدد أقرب فرع إليك."></p>
         <p class="f" data-for="complaint"><label for="aBill">رقم الفاتورة <small>إن وُجد</small></label><input id="aBill" name="رقم الفاتورة" dir="ltr"></p>
