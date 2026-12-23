@@ -9,10 +9,9 @@
   .fams{width:100%;border-collapse:collapse;background:#fff;text-align:right;}
   .fams th,.fams td{padding:20px 22px;border-bottom:1px solid #dbe5ee;font-size:16px;vertical-align:middle;}
   .fams thead th{padding-block:14px;background:var(--navy);color:#fff;font-weight:600;font-size:15px;}
-  .fams tbody th{font:800 19px/1.5 'Tajawal',sans-serif;color:var(--navy);border-inline-start:8px solid var(--fam);}
-  .fams tbody .fam-white th{border-inline-start-color:#dbe5ee;}
+  .fams tbody th{font:800 19px/1.5 'Tajawal',sans-serif;color:var(--navy);box-shadow:inset -8px 0 var(--fam);padding-inline-start:30px;}
+  .fams tbody .fam-white th{box-shadow:inset -8px 0 #dbe5ee;}
   .fams tbody th span{display:block;font-size:16px;color:var(--muted);text-align:right;}
-  .fams tfoot th,.fams tfoot td{font-weight:700;border-bottom:0;}
   .facts{border-top:6px solid var(--fam);border-radius:4px;background:#fff;box-shadow:0 0 0 1px #dbe5ee;}
   .facts.fam-white{border-top-color:#c3d3df;}
   .facts div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 22px;border-bottom:1px solid #e3ebf1;}
@@ -31,13 +30,11 @@
   .section-navy .head-block h2{color:var(--navy);}
   @media (max-width:960px){.quality-list{grid-template-columns:1fr;}}
   @media (max-width:760px){
-    .fams,.fams tbody,.fams tfoot,.fams tr{display:block;}
+    .fams,.fams tbody,.fams tr{display:block;}
     .fams thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
     .fams tr{margin-bottom:16px;border:1px solid #dbe5ee;}
-    .fams tbody th{display:block;padding:16px 18px;}
+    .fams tbody th{display:block;padding:16px 26px 16px 18px;}
     .fams td{display:flex;justify-content:space-between;gap:16px;padding:12px 18px;}
     .fams td::before{content:attr(data-label);color:var(--muted);}
-    .fams tfoot th{display:block;padding:16px 18px 4px;}
-    .fams tfoot tr{margin:0;background:#fff;}
   }
 

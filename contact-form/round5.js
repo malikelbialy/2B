@@ -39,6 +39,7 @@ ${Object.entries(F).map(([f, x]) => `        <tr class="fam-${f}"><th scope="row
   let k = 0; const order = Object.keys(F);
   s = s.replace(/<div class="product-top"[^>]*>[\s\S]*?<\/div>/g, () => { const f = order[k++]; return `<div class="product-top fam-top fam-${f}"><b dir="ltr">${F[f].code}</b><span>${items(count(f, 'مواسير') + count(f, 'وصلات'))}</span></div>`; });
   if (k !== 3) throw new Error('cards ' + k);
+  cut('<div class="products-grid">', '<div style="text-align:center;margin-top:40px;">', h => h.replace(/ <span dir="ltr"[^>]*>2B-[A-Z]+<\/span><\/h3>/g, '</h3>')); // the code is in the band above
   k = 0;
   s = s.replace(/<div class="detail-visual"[^>]*>[\s\S]*?<\/div>/g, () => { const f = order[k++ % 3], x = F[f]; return `<dl class="facts fam-${f}">
         <div><dt>الخامة</dt><dd>${x.made}</dd></div>
