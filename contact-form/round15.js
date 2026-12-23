@@ -11,6 +11,7 @@ function updatePage15(page) {
   .certs::backdrop{background:rgba(7,20,35,.82);}
   .certs-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0 16px;background:#fff;}
   .certs h3{font-size:24px;color:var(--navy);}
+  .certs .cert b{font-size:19px;white-space:nowrap;}
   .certs-close{min-height:46px;padding:0 20px;border:1.5px solid #cfdce6;border-radius:10px;background:#fff;color:var(--ink);font:600 15px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;}
   .certs-close:hover{border-color:var(--ink);}
   .certs-close:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
