@@ -12,7 +12,21 @@
   "alt": "ساعة حائط بشعار توبي وأرقام خدمة العملاء والمبيعات"
  },
  {
-  "file": "gift-caps.webp",
-  "alt": "كابات وتيشيرتات كحلي وبيضاء بشعار توبي"
+  "file": "gift-cap-white.webp",
+  "alt": "كاب أبيض بشعار توبي"
+ },
+ {
+  "file": "gift-cap-navy.webp",
+  "alt": "كاب كحلي بشعار توبي"
+ },
+ {
+  "file": "gift-shirts-white.webp",
+  "alt": "تيشيرت أبيض بشعار توبي من الأمام والخلف",
+  "wide": true
+ },
+ {
+  "file": "gift-shirts-navy.webp",
+  "alt": "تيشيرت كحلي بشعار توبي من الأمام والخلف",
+  "wide": true
  }
 ]

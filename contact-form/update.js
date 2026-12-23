@@ -1,6 +1,6 @@
 // Second round of edits on the live 2B page: Netlify form, three product families, a sharper building photo.
 // `was` holds the form parts that are live now, `now` holds the new ones. Every anchor must exist exactly once.
-function updatePage(page, was, now, photo, certs, gifts) {
+function updatePage(page, was, now, photo, certs, gifts, welcome) {
   let s = page.replace(/\r\n/g, '\n');
   const once = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(n + ' x ' + a.slice(0, 90)); s = s.replace(a, () => b); };
   const between = (from, to, make) => { const i = s.indexOf(from), j = s.indexOf(to, i + from.length); if (i < 0 || j < 0) throw new Error('missing ' + from.slice(0, 60)); s = s.slice(0, i) + make(s.slice(i, j)) + s.slice(j); };
@@ -88,15 +88,30 @@ ${certs.map(c => `      <button type="button" class="cert">
   .cert-view .btn{display:flex;margin:14px auto 0;min-height:48px;justify-content:center;border:0;cursor:pointer;font-family:inherit;}
   @media (max-width:420px){.cert{gap:14px;padding:12px;}.cert img{width:112px;}}
 
+  /* ---------- Welcome message ---------- */
+  .welcome-grid{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start;}
+  .welcome-lead{position:sticky;top:120px;}
+  .welcome-lead h2{font-size:clamp(28px,3.6vw,44px);line-height:1.35;color:var(--navy);text-wrap:balance;}
+  .welcome-lead p{margin-top:20px;font-size:18px;line-height:2;}
+  .pledges{list-style:none;margin:0;padding:0;}
+  .pledges li{display:grid;grid-template-columns:84px 1fr;gap:8px 16px;align-items:baseline;padding:28px 0;border-top:1px solid #c9dbe9;}
+  .pledges li:first-child{border-top:0;padding-top:0;}
+  .pledges b{font:800 20px/1.6 'Tajawal',sans-serif;color:#8f5400;}
+  .pledges h3{font-size:22px;line-height:1.6;color:var(--navy);}
+  .pledges p{grid-column:2;font-size:16.5px;line-height:1.95;color:#3d5563;}
+  .welcome-end{margin-top:44px;padding-top:36px;border-top:3px solid var(--amber);font:800 clamp(22px,2.8vw,34px)/1.6 'Tajawal',sans-serif;color:var(--navy);text-wrap:balance;}
+  .welcome-end span{display:block;margin-top:10px;font:500 16px/1.7 'IBM Plex Sans Arabic',sans-serif;color:#3d5563;}
+  @media (max-width:960px){.welcome-grid{grid-template-columns:1fr;gap:40px;}.welcome-lead{position:static;}}
+  @media (max-width:560px){.welcome-lead p{font-size:17px;}.pledges li{grid-template-columns:1fr;gap:4px;padding:24px 0;}.pledges p{grid-column:auto;margin-top:4px;}}
+
   /* ---------- Company gifts ---------- */
-  .gifts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;}
+  .gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
   .gift{position:relative;padding:0;border:0;border-radius:var(--radius);overflow:hidden;background:#e8e8e6;aspect-ratio:4/3;cursor:zoom-in;}
   .gift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-  .gift:first-child{grid-row:span 2;aspect-ratio:auto;}
-  .gift:last-child{grid-column:span 2;aspect-ratio:11/4;}
-  .gift:last-child img{object-position:50% 8%;}
+  .gift:first-child{grid-area:span 2/span 2;aspect-ratio:auto;}
+  .gift.wide{grid-column:span 2;aspect-ratio:2/1;}
   .gift:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
-  @media (max-width:700px){.gifts{grid-template-columns:1fr 1fr;gap:12px;}.gift:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3;}.gift:last-child{aspect-ratio:2/1;}}
+  @media (max-width:700px){.gifts{grid-template-columns:1fr 1fr;gap:12px;}.gift:first-child{grid-area:auto/span 2;aspect-ratio:4/3;}}
 
   /* ---------- Contact form ---------- */`);
   const last = s.lastIndexOf('</script>');
@@ -109,6 +124,9 @@ ${certs.map(c => `      <button type="button" class="cert">
   certView.addEventListener('click', e => { if(e.target === certView || e.target.closest('.btn')) certView.close(); });
 ` + s.slice(last);
 
+  // the client's welcome message, right after the first screen
+  once('<section id="about">', welcome.trimEnd() + '\n\n<section id="about">');
+
   // company gifts, before the branches
   once('<section id="branches">', `<section class="section-alt" id="gifts">
   <div class="container">
@@ -117,7 +135,7 @@ ${certs.map(c => `      <button type="button" class="cert">
       <p>شنط وساعات وكابات وتيشيرتات بشعار توبي.</p>
     </div>
     <div class="gifts">
-${gifts.map(g => `      <button type="button" class="gift"><img src="${g.src}" alt="${g.alt}" loading="lazy"></button>`).join('\n')}
+${gifts.map(g => `      <button type="button" class="gift${g.wide ? ' wide' : ''}"><img src="${g.src}" alt="${g.alt}" loading="lazy"></button>`).join('\n')}
     </div>
   </div>
 </section>

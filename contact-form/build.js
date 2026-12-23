@@ -7,7 +7,7 @@ async function build2B(base) {
   const gifts = await Promise.all(JSON.parse(await text('gifts.json')).map(async g => ({ ...g, src: await photo(g.file) })));
   const certs = await Promise.all(JSON.parse(list).map(async c => ({ ...c, src: await photo(c.file) })));
   const live = await (await fetch('/', { cache: 'no-store' })).text();
-  const page = new Function(code + ';return updatePage')()(live, { html: wasHtml, js: wasJs }, { html, js }, await photo('building.webp'), certs, gifts);
+  const page = new Function(code + ';return updatePage')()(live, { html: wasHtml, js: wasJs }, { html, js }, await photo('building.webp'), certs, gifts, await text('welcome.html'));
   return { live: live.length, page, files: { 'index.html': page, 'contact-form.html': fields } };
 }
 async function zipOf(files) {
