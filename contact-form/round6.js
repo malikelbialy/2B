@@ -23,6 +23,9 @@ function updatePage6(page) {
   cut('<section class="section-alt" id="gifts">', '<section id="branches">');
   cut('  /* ---------- Company gifts ---------- */', '  /* ---------- Contact form ---------- */');
 
+  all('.cert,.gift', '.cert');
+  all('<section id="branches">', '<section class="section-alt" id="branches">');
+
   cut('      <div class="branch-card">\n        <span class="branch-tag">فرع 2</span>', '    </div>\n  </div>\n</section>');
   all('<span class="branch-tag">فرع 1</span>', '<span class="branch-tag">فرع القاهرة</span>');
   all('المصنع الرئيسي وفروع البيع في القاهرة', 'المصنع الرئيسي وفرع القاهرة');
@@ -30,6 +33,7 @@ function updatePage6(page) {
 
   all('<span>شركاء التوزيع</span>', '<span>انضمامك للتوزيع</span>');
   all('value="طلب شراكة توزيع"', 'value="طلب انضمام للتوزيع"');
+  all('إرسال طلب الشراكة', 'إرسال طلب الانضمام');
 
   return s.replace(/@@pic(\d+)@@/g, (_, i) => pics[i]);
 }
