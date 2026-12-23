@@ -10,10 +10,12 @@ function updatePage(page, was, now, photo) {
   once(was.js.replace(/^\n+/, ''), now.js.replace(/^\n+/, ''));
 
   // the building photo is stored once and used by the first screen and the inner page headers
-  const urls = s.match(/url\('data:image\/jpeg;base64,[A-Za-z0-9+/=]+'\)/g); if (urls.length !== 2) throw new Error('photos ' + urls.length);
+  const urls = s.match(/url\('data:image\/\w+;base64,[A-Za-z0-9+/=]+'\)/g); if (urls.length !== 2) throw new Error('photos ' + urls.length);
   urls.forEach(u => { s = s.replace(u, () => 'var(--building)'); });
   once('aspect-ratio:1264/728', 'aspect-ratio:1312/811;margin-top:78px'); // starts under the fixed header, so the whole building shows
   const css = s.indexOf(':root{'); if (css < 0) throw new Error(':root'); s = s.slice(0, css + 6) + `--building:url('${photo}');` + s.slice(css + 6);
+
+  once('.page-hero h1{font-size:', '.page-hero h1{color:var(--ink);font-size:'); // the white title could not be read over the light photo
 
   // the client's three families, in the client's own names
   const code = c => `<span dir="ltr" style="color:var(--blue);font-weight:800;">${c}</span>`;
