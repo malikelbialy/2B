@@ -81,9 +81,9 @@ ${certs.map(c => `      <button type="button" class="cert">
   .cert b{font-size:22px;color:var(--navy);}
   .cert small{color:var(--muted);font-size:14px;}
   .cert u{margin-top:8px;font-weight:700;font-size:14.5px;text-underline-offset:5px;}
-  .cert-view{margin:auto;padding:14px;border:0;border-radius:12px;background:#fff;}
+  .cert-view{margin:auto;max-width:96vw;padding:14px;border:0;border-radius:12px;background:#fff;}
   .cert-view::backdrop{background:rgba(7,20,35,.82);}
-  .cert-view img{display:block;width:auto;max-width:min(92vw,900px);height:auto;max-height:calc(100dvh - 130px);margin:0 auto;}
+  .cert-view img{display:block;width:auto;max-width:min(calc(96vw - 28px),900px);height:auto;max-height:calc(100dvh - 130px);margin:0 auto;}
   .cert-view .btn{display:flex;margin:14px auto 0;min-height:48px;justify-content:center;border:0;cursor:pointer;font-family:inherit;}
   @media (max-width:420px){.cert{gap:14px;padding:12px;}.cert img{width:112px;}}
 
