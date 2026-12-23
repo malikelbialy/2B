@@ -1,7 +1,6 @@
 
   /* ---------- Contact form ----------
-     الطلبات تصل إلى هذا البريد عن طريق FormSubmit، بعد تأكيده مرة واحدة من البريد نفسه. */
-  const ASK_EMAIL = '2b.plasticindustries1@gmail.com';
+     الطلبات تصل إلى البريد المكتوب في action النموذج عن طريق FormSubmit، بعد تأكيده مرة واحدة من البريد نفسه. */
   const ASK = {
     quote:     { send: 'إرسال طلب عرض السعر', text: 'المقاسات والكميات', hint: 'مثال: 200 متر ماسورة 25 مم ضغط 20 بار، و40 كوع 25', msg: 'اكتب المقاسات والكميات لنحسب السعر.', done: 'سيتواصل معك قسم المبيعات بعرض السعر' },
     job:       { send: 'إرسال طلب التوظيف', text: 'نبذة عن خبرتك', hint: 'أماكن عملك السابقة، وموعد استعدادك للبدء', msg: 'اكتب نبذة قصيرة عن خبرتك.', file: 'السيرة الذاتية', types: '.pdf,.doc,.docx,.jpg,.jpeg,.png', done: 'سنراجع طلبك، وإذا ناسبك أحد الشواغر نتواصل معك' },
@@ -56,11 +55,11 @@
       sessionStorage.setItem('asked', JSON.stringify([askEl('aName').value, askEl('aPhone').value, askTopic().dataset.topic]));
       extra._next = location.origin + location.pathname + '?sent=1';
       for(const k in extra){ const h = document.createElement('input'); h.type = 'hidden'; h.name = k; h.value = extra[k]; askForm.append(h); }
-      askForm.action = 'https://formsubmit.co/' + ASK_EMAIL; askForm.submit(); return;
+      askForm.submit(); return;
     }
     const data = new FormData(askForm); data.delete('attachment'); data.delete('_honey'); for(const k in extra) data.append(k, extra[k]);
     try {
-      const r = await fetch('https://formsubmit.co/ajax/' + ASK_EMAIL, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+      const r = await fetch(askForm.action.replace('.co/', '.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: data });
       const j = await r.json(); if(!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
       askFinish();
     } catch(err) {
