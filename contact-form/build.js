@@ -4,9 +4,10 @@ async function build2B(base) {
   const text = async p => (await get(p)).text();
   const photo = async p => { const b = await (await get(p)).arrayBuffer(); let s = ''; const u = new Uint8Array(b); for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode(...u.subarray(i, i + 32768)); return 'data:image/webp;base64,' + btoa(s); };
   const [code, wasHtml, wasJs, html, js, fields, list] = await Promise.all([text('update.js'), text('was/form.html'), text('was/form.js'), text('form.html'), text('form.js'), text('contact-form.html'), text('certs.json')]);
+  const gifts = await Promise.all(JSON.parse(await text('gifts.json')).map(async g => ({ ...g, src: await photo(g.file) })));
   const certs = await Promise.all(JSON.parse(list).map(async c => ({ ...c, src: await photo(c.file) })));
   const live = await (await fetch('/', { cache: 'no-store' })).text();
-  const page = new Function(code + ';return updatePage')()(live, { html: wasHtml, js: wasJs }, { html, js }, await photo('building.webp'), certs);
+  const page = new Function(code + ';return updatePage')()(live, { html: wasHtml, js: wasJs }, { html, js }, await photo('building.webp'), certs, gifts, await photo('building-side.webp'));
   return { live: live.length, page, files: { 'index.html': page, 'contact-form.html': fields } };
 }
 async function zipOf(files) {

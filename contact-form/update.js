@@ -1,6 +1,6 @@
 // Second round of edits on the live 2B page: Netlify form, three product families, a sharper building photo.
 // `was` holds the form parts that are live now, `now` holds the new ones. Every anchor must exist exactly once.
-function updatePage(page, was, now, photo, certs) {
+function updatePage(page, was, now, photo, certs, gifts, side) {
   let s = page.replace(/\r\n/g, '\n');
   const once = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(n + ' x ' + a.slice(0, 90)); s = s.replace(a, () => b); };
   const between = (from, to, make) => { const i = s.indexOf(from), j = s.indexOf(to, i + from.length); if (i < 0 || j < 0) throw new Error('missing ' + from.slice(0, 60)); s = s.slice(0, i) + make(s.slice(i, j)) + s.slice(j); };
@@ -67,16 +67,17 @@ ${certs.map(c => `      <button type="button" class="cert">
       </button>`).join('\n')}
     </div>
   </div>
-  <dialog class="cert-view" id="certView" aria-label="شهادة الاعتماد"><img alt=""><button type="button" class="btn btn-amber">إغلاق</button></dialog>
+  <dialog class="cert-view" id="certView" aria-label="عرض الصورة"><img alt=""><button type="button" class="btn btn-amber">إغلاق</button></dialog>
 ` + s.slice(end);
   once('  /* ---------- Contact form ---------- */', `  /* ---------- Certificates ---------- */
   .certs{margin-top:70px;}
   .certs h3{font-size:24px;color:var(--navy);margin-bottom:22px;}
-  .cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;}
-  .cert{display:flex;align-items:center;gap:22px;padding:16px;border:1px solid #dbe5ee;border-radius:var(--radius);background:#fff;color:var(--ink);font:500 16px/1.6 'IBM Plex Sans Arabic',sans-serif;text-align:right;cursor:zoom-in;}
+  .cert-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:1100px){.cert-list{grid-template-columns:1fr;}}
+  .cert{display:flex;align-items:center;gap:18px;padding:16px;border:1px solid #dbe5ee;border-radius:var(--radius);background:#fff;color:var(--ink);font:500 16px/1.6 'IBM Plex Sans Arabic',sans-serif;text-align:right;cursor:zoom-in;}
   .cert:hover{border-color:var(--amber);}
   .cert:focus-visible,.cert-view .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
-  .cert img{flex:none;width:150px;height:auto;border:1px solid #e6edf3;}
+  .cert img{flex:none;width:128px;height:auto;border:1px solid #e6edf3;}
   .cert span{display:grid;gap:4px;justify-items:start;}
   .cert b{font-size:22px;color:var(--navy);}
   .cert small{color:var(--muted);font-size:14px;}
@@ -87,16 +88,46 @@ ${certs.map(c => `      <button type="button" class="cert">
   .cert-view .btn{display:flex;margin:14px auto 0;min-height:48px;justify-content:center;border:0;cursor:pointer;font-family:inherit;}
   @media (max-width:420px){.cert{gap:14px;padding:12px;}.cert img{width:112px;}}
 
+  /* ---------- Company gifts ---------- */
+  .gifts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;}
+  .gift{position:relative;padding:0;border:0;border-radius:var(--radius);overflow:hidden;background:#e8e8e6;aspect-ratio:4/3;cursor:zoom-in;}
+  .gift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .gift:first-child{grid-row:span 2;aspect-ratio:auto;}
+  .gift:last-child{grid-column:span 2;aspect-ratio:11/4;}
+  .gift:last-child img{object-position:50% 8%;}
+  .gift:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  @media (max-width:700px){.gifts{grid-template-columns:1fr 1fr;gap:12px;}.gift:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3;}.gift:last-child{aspect-ratio:2/1;}}
+
   /* ---------- Contact form ---------- */`);
   const last = s.lastIndexOf('</script>');
   s = s.slice(0, last) + `
-  /* ---------- Certificates ---------- */
+  /* ---------- Certificates and gifts open full size ---------- */
   const certView = document.getElementById('certView');
-  document.querySelectorAll('.cert').forEach(c => c.addEventListener('click', () => {
+  document.querySelectorAll('.cert,.gift').forEach(c => c.addEventListener('click', () => {
     const from = c.querySelector('img'), to = certView.querySelector('img'); to.src = from.src; to.alt = from.alt; certView.showModal();
   }));
   certView.addEventListener('click', e => { if(e.target === certView || e.target.closest('.btn')) certView.close(); });
 ` + s.slice(last);
+
+  // company gifts, before the branches
+  once('<section id="branches">', `<section class="section-alt" id="gifts">
+  <div class="container">
+    <div class="head-block center">
+      <h2>هدايا الشركة</h2>
+      <p>شنط وساعات وكابات وتيشيرتات بشعار توبي.</p>
+    </div>
+    <div class="gifts">
+${gifts.map(g => `      <button type="button" class="gift"><img src="${g.src}" alt="${g.alt}" loading="lazy"></button>`).join('\n')}
+    </div>
+  </div>
+</section>
+
+<section id="branches">`);
+
+  // about section: the side view the client sent, and the full list of ISO standards
+  between('<div class="about-media">', '</section>', h => h.replace(/src="data:image[^"]+"/, () => `src="${side}"`));
+  once('</svg> ايزو 9001</div>', '</svg> ايزو 9001 و14001 و45001</div>');
+  between('id="quality"', 'id="certificates"', h => { const n = h.replace(/شهادة ايزو 9001/, 'شهادات ايزو 9001 و14001 و45001').replace('نظام إدارة جودة معتمد على مستوى كل مراحل التصنيع.', 'أنظمة معتمدة لإدارة الجودة والبيئة والسلامة المهنية.'); if (n === h) throw new Error('iso item'); return n; });
 
   // products page
   once('<a href="#cat-ppr-pipes" class="active">مواسير ووصلات البولي</a>\n      <a href="#cat-drainage">مواسير وصرف ألماني 110-114</a>', '<a href="#cat-ppr-pipes" class="active">منتجات البولي</a>\n      <a href="#cat-pph">منتجات الصرف الأبيض</a>\n      <a href="#cat-drainage">منتجات الصرف الرمادي</a>');
