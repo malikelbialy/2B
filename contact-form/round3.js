@@ -81,6 +81,7 @@ ${points.map(p => `          <li>${p}</li>`).join('\n')}
   once("const routes = ['home','products','ppr-pipes','drainage'];", "const routes = ['home','products','ppr-pipes','drainage','grey'];");
   once('  /* ---------- Welcome message ---------- */', css + '  /* ---------- Welcome message ---------- */');
   s = s.slice(0, s.indexOf('<footer')) + '<div class="pick" id="pick" role="status" hidden><span></span><button type="button" class="go">اطلب السعر</button><button type="button" class="off">إلغاء</button></div>\n\n' + s.slice(s.indexOf('<footer'));
+  s = s.split('الصرف الرمادي').join('الصرف بجوان'); // the client's name for this family
   const last = s.lastIndexOf('</script>');
   return s.slice(0, last) + js.replace('__PRODUCTS__', () => products) + s.slice(last);
 }

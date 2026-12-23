@@ -1,6 +1,6 @@
 
   /* ---------- Product list: every size from the company's own sheet ---------- */
-  const FAMS = { ppr: ['منتجات البولي', '2B-PPR'], white: ['الصرف الأبيض', '2B-PVC'], grey: ['الصرف الرمادي', '2B-PPH'] };
+  const FAMS = { ppr: ['منتجات البولي', '2B-PPR'], white: ['الصرف الأبيض', '2B-PVC'], grey: ['الصرف بجوان', '2B-PPH'] };
   const PRODUCTS = __PRODUCTS__;
   const picked = new Map(), pickBar = document.getElementById('pick');
   const plain = s => s.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[*x]/g, '×').replace(/ملي|مل|mm/g, 'مم').replace(/تيه|تي(?= |$)/g, 'تي').replace(/\s*×\s*/g, '×').trim();
