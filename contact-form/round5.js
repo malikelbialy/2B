@@ -1,5 +1,5 @@
-// Fifth round: the six photos go, the warranty is 10 years, and the three families carry the names and figures of the company's sheet.
-function updatePage5(page, css) {
+// Fifth round: the logo opens the page, the six photos go, the warranty is 10 years, and the three families carry the names and figures of the company's sheet.
+function updatePage5(page, css, logo) {
   let s = page.replace(/\r\n/g, '\n');
   const all = (a, b, want = 1) => { const n = s.split(a).length - 1; if (n !== want) throw new Error(n + ' x ' + a.slice(0, 90)); s = s.split(a).join(b); };
   const every = (a, b) => { if (!s.includes(a)) throw new Error('missing ' + a); s = s.split(a).join(b); };
@@ -14,6 +14,12 @@ function updatePage5(page, css) {
     grey: { name: 'منتجات الصرف الرمادي (أبو جوان)', code: '2B-PP', made: 'بولي بروبلين PP رمادي', size: 'من 32 مم إلى 160 مم', route: 'grey', pipes: 'سُمك من 1.8 إلى 2.7 مم، وياردة 1 متر' },
   };
   const kinds = { ppr: 'جلب وأكواع وتيه وبوش وطبات لحام، كرنك، وصلات بسن، محابس دفن', white: 'أكواع، مشتركات، جلب، بوش، بيبة، هوايات، طبات تسليك وكاب', grey: 'أكواع، مشتركات، جلب، بيبة، هوايات، سيفون S، طبة تسليك' };
+
+  /* first screen: the logo instead of the building; inner pages keep a plain band */
+  cut("--building:url('", '\n', () => '');
+  all('background:var(--building) center/contain no-repeat;', '');
+  all('background:linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,.88)), var(--building) center/cover no-repeat;', 'background:var(--sky);');
+  all('<section class="hero" id="home">\n</section>', `<section class="hero" id="home">\n  <h1><img src="${logo}" width="943" height="1100" alt="توبي بلاستيكا للصناعات البلاستيكية"></h1>\n</section>`);
 
   /* photos */
   cut('    <div class="about-media">', '  </div>\n</section>', () => '');
@@ -63,7 +69,8 @@ ${Object.entries(F).map(([f, x]) => `        <tr class="fam-${f}"><th scope="row
 async function build5(base) {
   const text = async p => { const r = await fetch(base + p); if (!r.ok) throw new Error(p + ' ' + r.status); return r.text(); };
   const [css, fields] = await Promise.all(['round5.css', 'contact-form.html'].map(text));
+  const logo = await new Promise(async ok => { const r = new FileReader(); r.onload = () => ok(r.result.replace(/^data:[^;]*/, 'data:image/webp')); r.readAsDataURL(await (await fetch(base + 'logo-hero.webp')).blob()); });
   const live = await (await fetch('/', { cache: 'no-store' })).text();
-  const page = updatePage5(live, css);
+  const page = updatePage5(live, css, logo);
   return { live: live.length, page, files: { 'index.html': page, 'contact-form.html': fields } };
 }
