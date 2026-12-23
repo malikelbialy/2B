@@ -91,7 +91,8 @@ ${certs.map(c => `      <button type="button" class="cert">
   /* ---------- Welcome message ---------- */
   .welcome-grid{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start;}
   .welcome-lead{position:sticky;top:120px;}
-  .welcome-lead h2{font-size:clamp(28px,3.6vw,44px);line-height:1.35;color:var(--navy);text-wrap:balance;}
+  .welcome-lead h2{font-size:clamp(28px,3.6vw,44px);line-height:1.35;color:var(--navy);}
+  .welcome-lead h2 span{display:block;}
   .welcome-lead p{margin-top:20px;font-size:18px;line-height:2;}
   .pledges{list-style:none;margin:0;padding:0;}
   .pledges li{display:grid;grid-template-columns:84px 1fr;gap:8px 16px;align-items:baseline;padding:28px 0;border-top:1px solid #c9dbe9;}
