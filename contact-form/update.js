@@ -12,12 +12,12 @@ function updatePage(page, was, now, photo) {
   // the building photo is stored once and used by the first screen and the inner page headers
   const urls = s.match(/url\('data:image\/jpeg;base64,[A-Za-z0-9+/=]+'\)/g); if (urls.length !== 2) throw new Error('photos ' + urls.length);
   urls.forEach(u => { s = s.replace(u, () => 'var(--building)'); });
-  once('aspect-ratio:1264/728', 'aspect-ratio:1312/811');
+  once('aspect-ratio:1264/728', 'aspect-ratio:1312/811;margin-top:78px'); // starts under the fixed header, so the whole building shows
   const css = s.indexOf(':root{'); if (css < 0) throw new Error(':root'); s = s.slice(0, css + 6) + `--building:url('${photo}');` + s.slice(css + 6);
 
   // the client's three families, in the client's own names
   const code = c => `<span dir="ltr" style="color:var(--blue);font-weight:800;">${c}</span>`;
-  const grey = h => `<svg viewBox="0 0 220 160" role="img" aria-label="رسم لكوع ومشترك صرف رمادي" style="width:100%;height:${h}px;"><g fill="none" stroke="#8d969e" stroke-width="30"><path d="M62 152V88q0-34 34-34h34"/><path d="M168 152V34M168 92h40"/></g><g fill="none" stroke="#b4bcc3" stroke-width="7"><path d="M54 152V88q0-42 42-42h34"/><path d="M160 152V34M182 84h26"/></g><g fill="#737c84"><rect x="42" y="112" width="40" height="20" rx="3"/><rect x="112" y="34" width="18" height="40" rx="3"/><rect x="148" y="26" width="40" height="20" rx="3"/><rect x="148" y="126" width="40" height="20" rx="3"/><rect x="196" y="72" width="18" height="40" rx="3"/></g></svg>`;
+  const grey = h => `<svg viewBox="0 0 220 160" role="img" aria-label="رسم لكوع ومشترك صرف رمادي" style="display:block;width:100%;height:${h}px;"><g fill="none" stroke="#8d969e" stroke-width="30"><path d="M62 152V88q0-34 34-34h34"/><path d="M168 152V34M168 92h40"/></g><g fill="none" stroke="#b4bcc3" stroke-width="7"><path d="M54 152V88q0-42 42-42h34"/><path d="M160 152V34M182 84h26"/></g><g fill="#737c84"><rect x="42" y="112" width="40" height="20" rx="3"/><rect x="112" y="34" width="18" height="40" rx="3"/><rect x="148" y="26" width="40" height="20" rx="3"/><rect x="148" y="126" width="40" height="20" rx="3"/><rect x="196" y="72" width="18" height="40" rx="3"/></g></svg>`;
 
   between('<h2>نظرة سريعة على مقاسات منتجاتنا</h2>', '<section id="products">', h => {
     const card = (visual, name, tag, sizes) => `      <div class="use-card" style="background:#fff;border:1px solid #e2ecf5;text-align:center;padding:20px;">
