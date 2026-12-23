@@ -1,6 +1,6 @@
 // Second round of edits on the live 2B page: Netlify form, three product families, a sharper building photo.
 // `was` holds the form parts that are live now, `now` holds the new ones. Every anchor must exist exactly once.
-function updatePage(page, was, now, photo) {
+function updatePage(page, was, now, photo, certs) {
   let s = page.replace(/\r\n/g, '\n');
   const once = (a, b) => { const n = s.split(a).length - 1; if (n !== 1) throw new Error(n + ' x ' + a.slice(0, 90)); s = s.replace(a, () => b); };
   const between = (from, to, make) => { const i = s.indexOf(from), j = s.indexOf(to, i + from.length); if (i < 0 || j < 0) throw new Error('missing ' + from.slice(0, 60)); s = s.slice(0, i) + make(s.slice(i, j)) + s.slice(j); };
@@ -55,6 +55,48 @@ ${sizes ? `          <div class="sizes">${sizes}</div>\n` : ''}          <a clas
 ${card(img(0, 'مواسير ووصلات بولي خضراء'), 'منتجات البولي', '2B-PPR', 'مواسير بولي بضغوط 10 و16 و20 بار مع كامل الوصلات المكملة (أكواع، جلب لحام، تي، مشترك، بسن نحاسي)، مناسبة لشبكات مياه الشرب الساخنة والباردة.', 'مقاسات من 20 مم حتى 160 مم', 'data-route="ppr-pipes">التفاصيل الكاملة')}${card(img(1, 'مواسير ووصلات صرف بيضاء'), 'منتجات الصرف الأبيض', '2B-PPH', 'مواسير ووصلات صرف صحي بيضاء من البولي بروبلين.', '', 'data-scroll="contact" data-product="1">اطلب المقاسات والأسعار')}${card(grey(180), 'منتجات الصرف الرمادي', '2B-PVC', 'مواسير وأكواع ومشتركات صرف ألماني 110-114، مطابقة للمواصفات القياسية الألمانية.', 'مقاسات من 48 مم حتى 160 مم', 'data-route="drainage">التفاصيل الكاملة')}    </div>
     `;
   });
+
+  // accreditation certificates, under the quality section
+  const q = s.indexOf('id="quality"'), end = s.indexOf('</section>', q); if (q < 0 || end < 0) throw new Error('quality');
+  s = s.slice(0, end) + `  <div class="container certs" id="certificates">
+    <h3>شهادات الاعتماد</h3>
+    <div class="cert-list">
+${certs.map(c => `      <button type="button" class="cert">
+        <img src="${c.src}" alt="شهادة ${c.code} باسم توبي بلاستيكا للصناعات البلاستيكية" loading="lazy">
+        <span><b dir="ltr">${c.code}</b>${c.title}<small>رقم الشهادة ${c.number}</small><small>سارية حتى ${c.until}</small><u>عرض الشهادة</u></span>
+      </button>`).join('\n')}
+    </div>
+  </div>
+  <dialog class="cert-view" id="certView" aria-label="شهادة الاعتماد"><img alt=""><button type="button" class="btn btn-amber">إغلاق</button></dialog>
+` + s.slice(end);
+  once('  /* ---------- Contact form ---------- */', `  /* ---------- Certificates ---------- */
+  .certs{margin-top:70px;}
+  .certs h3{font-size:24px;color:var(--navy);margin-bottom:22px;}
+  .cert-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px;}
+  .cert{display:flex;align-items:center;gap:22px;padding:16px;border:1px solid #dbe5ee;border-radius:var(--radius);background:#fff;color:var(--ink);font:500 16px/1.6 'IBM Plex Sans Arabic',sans-serif;text-align:right;cursor:zoom-in;}
+  .cert:hover{border-color:var(--amber);}
+  .cert:focus-visible,.cert-view .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}
+  .cert img{flex:none;width:150px;height:auto;border:1px solid #e6edf3;}
+  .cert span{display:grid;gap:4px;justify-items:start;}
+  .cert b{font-size:22px;color:var(--navy);}
+  .cert small{color:var(--muted);font-size:14px;}
+  .cert u{margin-top:8px;font-weight:700;font-size:14.5px;text-underline-offset:5px;}
+  .cert-view{margin:auto;padding:14px;border:0;border-radius:12px;background:#fff;}
+  .cert-view::backdrop{background:rgba(7,20,35,.82);}
+  .cert-view img{display:block;width:auto;max-width:min(92vw,900px);height:auto;max-height:calc(100dvh - 130px);margin:0 auto;}
+  .cert-view .btn{display:flex;margin:14px auto 0;min-height:48px;justify-content:center;border:0;cursor:pointer;font-family:inherit;}
+  @media (max-width:420px){.cert{gap:14px;padding:12px;}.cert img{width:112px;}}
+
+  /* ---------- Contact form ---------- */`);
+  const last = s.lastIndexOf('</script>');
+  s = s.slice(0, last) + `
+  /* ---------- Certificates ---------- */
+  const certView = document.getElementById('certView');
+  document.querySelectorAll('.cert').forEach(c => c.addEventListener('click', () => {
+    const from = c.querySelector('img'), to = certView.querySelector('img'); to.src = from.src; to.alt = from.alt; certView.showModal();
+  }));
+  certView.addEventListener('click', e => { if(e.target === certView || e.target.closest('.btn')) certView.close(); });
+` + s.slice(last);
 
   // products page
   once('<a href="#cat-ppr-pipes" class="active">مواسير ووصلات البولي</a>\n      <a href="#cat-drainage">مواسير وصرف ألماني 110-114</a>', '<a href="#cat-ppr-pipes" class="active">منتجات البولي</a>\n      <a href="#cat-pph">منتجات الصرف الأبيض</a>\n      <a href="#cat-drainage">منتجات الصرف الرمادي</a>');
